@@ -36,11 +36,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/today', [AccessLogController::class, 'todaysAttendance'])->name('access_logs.todays_attendance');
         Route::get('/device', [AccessLogController::class, 'deviceReport'])->name('access_logs.device_report');
 
-        // Export routes
-        Route::get('/monthly/csv', [AccessLogController::class, 'exportCsv'])->name('attendance.export.monthly.csv');
-        Route::get('/monthly/pdf', [AccessLogController::class, 'monthlyPdf'])->name('attendance.export.monthly.pdf');
-        Route::get('/daily/csv', [AccessLogController::class, 'exportDailyCsv'])->name('attendance.export.daily.csv');
-        Route::get('/daily/pdf', [AccessLogController::class, 'exportDailyPdf'])->name('attendance.export.daily.pdf');
+    // Export routes
+		Route::get('/monthly/csv', [AccessLogController::class, 'exportMonthlyCsv'])->name('attendance.export.monthly.csv');
+		Route::get('/monthly/pdf', [AccessLogController::class, 'monthlyPdf'])->name('attendance.export.monthly.pdf');
+		Route::get('/daily/csv', [AccessLogController::class, 'exportDailyCsv'])->name('attendance.export.daily.csv');
+		Route::get('/daily/pdf', [AccessLogController::class, 'exportDailyPdf'])->name('attendance.export.daily.pdf');
     });
 });
 
